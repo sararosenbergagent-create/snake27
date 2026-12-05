@@ -1,11 +1,11 @@
-// Service worker de Snake27 (patch_v14.py). Reseau d'abord, copie gardee pour jouer sans reseau.
+// Service worker de Snake27. Reseau d'abord, copie gardee pour usage hors ligne.
 const CACHE = "snake27-v1";
-const FICHIERS = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./maskable-512.png", "./apple-touch-icon.png"];
+const FICHIERS = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const r = e.request;
-  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;   // polices, sources : jamais interceptees
+  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
   const page = r.mode === "navigate";
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
